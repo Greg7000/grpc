@@ -56,24 +56,23 @@ def grpc_deps():
         )
 
     if "com_google_protobuf" not in native.existing_rules():
-        http_archive(
-            name = "com_google_protobuf",
-            sha256 = "d0e3a75876a81e1536028bb9cf9181382b198da4cc6fa6aef86879ef629ac807",
-            strip_prefix = "protobuf-74211c0dfc2777318ab53c2cd2c317a2ef9012de",
-            urls = [
-                # https://github.com/protocolbuffers/protobuf/commits/v31.1
-                "https://storage.googleapis.com/grpc-bazel-mirror/github.com/protocolbuffers/protobuf/archive/74211c0dfc2777318ab53c2cd2c317a2ef9012de.tar.gz",
-                "https://github.com/protocolbuffers/protobuf/archive/74211c0dfc2777318ab53c2cd2c317a2ef9012de.tar.gz",
-            ],
-            patches = [
-                "@com_github_grpc_grpc//third_party:protobuf.patch",
-            ],
-            patch_args = ["-p1"],
-            repo_mapping = {
-                "@abseil-cpp": "@com_google_absl",
-                "@googletest": "@com_google_googletest",
-            },
-        )
+			http_archive(
+		name = "com_google_protobuf",
+		sha256 = "3feeabd077a112b56af52519bc4ece90e28b4583f4fc2549c95d765985e0fd3c",
+		strip_prefix = "protobuf-32.1",
+		urls = [
+			"https://storage.googleapis.com/grpc-bazel-mirror/github.com/protocolbuffers/protobuf/archive/refs/tags/v32.1.tar.gz",
+			"https://github.com/protocolbuffers/protobuf/archive/refs/tags/v32.1.tar.gz",
+		],
+		patches = [
+			"@com_github_grpc_grpc//third_party:protobuf.patch",
+		],
+		patch_args = ["-p1"],
+		repo_mapping = {
+			"@abseil-cpp": "@com_google_absl",
+			"@googletest": "@com_google_googletest",
+		},
+	)
 
     if "com_google_googletest" not in native.existing_rules():
         http_archive(
